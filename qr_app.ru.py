@@ -338,7 +338,7 @@ class QRApp(tk.Tk):
             fmt = SAVE_FORMATS[ext]
         else:                              # нет расширения или чужое (my.image.file)
             fmt = chosen.get() or "PNG"
-            print(fmt)
+            #print(fmt)
             path += "." + fmt.lower()      # qr.png, my.image.file.jpeg
         try:
             self.generated_image.save(path, format=fmt)
