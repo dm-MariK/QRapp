@@ -210,19 +210,24 @@ class QRApp(tk.Tk):
 
         # Right panel: preview + buttons
         right = ttk.Frame(frame)
-        right.grid(row=0, column=1, sticky="n", padx=(10, 0))
+        right.grid(row=0, column=1, sticky="ns", padx=(10, 0))
+        right.rowconfigure(2, weight=1)  # всё лишнее место по вертикали получает строка 2
 
         # row 0: preview
         self.gen_preview = self._make_preview(right)
         self.gen_preview.grid(row=0, column=0)
 
-        # row 1: buttons
+        # row 1: buttons: Generate and Save
         buttons = ttk.Frame(right)
         buttons.grid(row=1, column=0, sticky="w", pady=(6, 0))
         ttk.Button(buttons, text="Generate", command=self.generate).pack(side="left")
         self.save_btn = ttk.Button(buttons, text="Save…", command=self.save_image,
                                    state="disabled")
         self.save_btn.pack(side="left", padx=6)
+        
+        # # row 2: Clear button
+        ttk.Button(right, text="Clear", command=self.clear_gen_pan).grid(
+                                row=2, column=0, sticky="sw", pady=(6, 0))
         return frame
 
     def _make_preview(self, parent):
@@ -307,6 +312,10 @@ class QRApp(tk.Tk):
         self._gen_photo = None
         self.gen_preview.label.config(image="", text="No image")
         self.save_btn.config(state="disabled")  # nothing to save
+        
+    def clear_gen_pan(self):
+        self.clear_gen()
+        self.gen_text.delete("1.0", "end")
 
     #def save_image(self):
         #if self.generated_image is None:
