@@ -211,18 +211,23 @@ class QRApp(tk.Tk):
         # Правая панель: превью + кнопки
         right = ttk.Frame(frame)
         right.grid(row=0, column=1, sticky="n", padx=(10, 0))
+        right.rowconfigure(2, weight=1)  # всё лишнее место по вертикали получает строка 2
 
         # row 0 — превью
         self.gen_preview = self._make_preview(right)
         self.gen_preview.grid(row=0, column=0)
 
-        # row 1 — кнопки
+        # row 1 — кнопки: Сгенерировать и Сохранить
         buttons = ttk.Frame(right)
         buttons.grid(row=1, column=0, sticky="w", pady=(6, 0))
         ttk.Button(buttons, text="Сгенерировать", command=self.generate).pack(side="left")
         self.save_btn = ttk.Button(buttons, text="Сохранить…", command=self.save_image,
                                    state="disabled")
         self.save_btn.pack(side="left", padx=6)
+        
+        # # row 2: кнопка Очистить
+        ttk.Button(right, text="Очистить", command=self.clear_gen_pan).grid(
+                                row=2, column=0, sticky="sw", pady=(6, 0))
         return frame
 
     def _make_preview(self, parent):
@@ -307,6 +312,10 @@ class QRApp(tk.Tk):
         self._gen_photo = None
         self.gen_preview.label.config(image="", text="Нет изображения")
         self.save_btn.config(state="disabled")  # nothing to save
+        
+    def clear_gen_pan(self):
+        self.clear_gen()
+        self.gen_text.delete("1.0", "end")
 
     #def save_image(self):
         #if self.generated_image is None:
@@ -321,7 +330,7 @@ class QRApp(tk.Tk):
             #messagebox.showinfo("Готово", f"QR-код сохранён:\n{path}")
         #except Exception as e:
             #messagebox.showerror("Ошибка", f"Не удалось сохранить файл:\n{e}")
-    
+
     def save_image(self):
         if self.generated_image is None:
             return
