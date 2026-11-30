@@ -210,7 +210,7 @@ class QRApp(tk.Tk):
 
         # Правая панель: превью + кнопки
         right = ttk.Frame(frame)
-        right.grid(row=0, column=1, sticky="n", padx=(10, 0))
+        right.grid(row=0, column=1, sticky="ns", padx=(10, 0))
         right.rowconfigure(2, weight=1)  # всё лишнее место по вертикали получает строка 2
 
         # row 0 — превью
